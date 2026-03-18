@@ -352,11 +352,17 @@ async function sbFetch(path, opts={}) {
 async function sbAuth(action, body) {
   const r = await fetch(`${URL_}/auth/v1/${action}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'apikey': KEY_ },
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': KEY_,
+      'Authorization': 'Bearer ' + KEY_
+    },
     body: JSON.stringify(body)
   });
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.error_description || d.msg || 'Auth error');
+  const txt = await r.text();
+  let d;
+  try { d = JSON.parse(txt); } catch { throw new Error('Server error: ' + txt); }
+  if (!r.ok) throw new Error(d.error_description || d.message || d.msg || 'Auth error ('+r.status+')');
   return d;
 }
 
@@ -369,7 +375,7 @@ async function sbGetSession() {
       // refresh
       const r = await fetch(`${URL_}/auth/v1/token?grant_type=refresh_token`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': KEY_ },
+        headers: { 'Content-Type': 'application/json', 'apikey': KEY_, 'Authorization': 'Bearer ' + KEY_ },
         body: JSON.stringify({ refresh_token: s.refresh_token })
       });
       if (r.ok) { const d = await r.json(); localStorage.setItem('mp_session', JSON.stringify(d)); return d; }
@@ -431,12 +437,12 @@ async function handleAuth() {
         await loadUser(d);
       }
     } else {
-      const d = await sbAuth('token?grant_type=password',{email,password:pass});
+      const d = await sbAuth('token?grant_type=password',{email,password:pass,gotrue_meta_security:{}});
       _session = d;
       localStorage.setItem('mp_session', JSON.stringify(d));
       await loadUser(d);
     }
-  } catch(e) { errEl.textContent = e.message; }
+  } catch(e) { errEl.textContent = e.message || 'Connection error. Check your internet.'; console.error('Auth error:', e); }
 }
 
 async function loadUser(session) {
