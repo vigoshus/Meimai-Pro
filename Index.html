@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Meimai Pro — மெய்மை புரோ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f7f6f2; --surface:#fff; --surface2:#f0ede6;
+  --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.14);
+  --text:#1a1916; --text2:#6b6860; --text3:#9c9a92;
+  --blue:#1a4fa0; --blue-bg:#e8eef9; --blue-mid:#3b6fd4;
+  --green:#1e6b3a; --green-bg:#e4f2ea;
+  --red:#8b1f1f; --red-bg:#fdeaea;
+  --amber:#7a4a0a; --amber-bg:#fdf0dc;
+  --purple:#3d2e8a; --purple-bg:#eeebfc;
+  --teal:#0d5c4a; --teal-bg:#e0f2ed;
+  --radius:10px; --radius-lg:14px;
+  --shadow:0 1px 3px rgba(0,0,0,0.06);
+  --shadow-lg:0 4px 16px rgba(0,0,0,0.08);
+  --font:'DM Sans',sans-serif;
+  --font-display:'DM Serif Display',serif;
+  --sidebar-w:230px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
+button,input,select,textarea{font-family:var(--font);}
+button{cursor:pointer;}
+
+/* AUTH */
+#auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+.auth-card{background:var(--surface);border-radius:20px;padding:48px 40px;width:400px;box-shadow:var(--shadow-lg);border:1px solid var(--border);}
+.auth-logo{text-align:center;margin-bottom:32px;}
+.auth-logo-icon{width:56px;height:56px;border-radius:14px;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.auth-logo-icon svg{color:#fff;}
+.auth-logo h1{font-family:var(--font-display);font-size:32px;color:var(--text);}
+.auth-logo p{color:var(--text3);font-size:13px;margin-top:4px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:6px;}
+.fg input{width:100%;padding:10px 14px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg);font-size:14px;color:var(--text);outline:none;}
+.fg input:focus{border-color:var(--blue-mid);}
+.btn-auth{width:100%;padding:12px;border-radius:var(--radius);border:none;background:var(--blue);color:#fff;font-size:14px;font-weight:500;margin-top:8px;}
+.btn-auth:hover{background:#163d80;}
+.auth-err{color:var(--red);font-size:12px;margin-top:8px;text-align:center;min-height:18px;}
+.auth-toggle{text-align:center;margin-top:16px;font-size:13px;color:var(--text3);}
+.auth-toggle a{color:var(--blue-mid);cursor:pointer;}
+
+/* APP */
+#app{display:none;height:100vh;overflow:hidden;}
+#app.visible{display:flex;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;height:100vh;overflow-y:auto;}
+.sidebar-logo{padding:22px 18px 18px;border-bottom:1px solid var(--border);}
+.sidebar-logo h2{font-family:var(--font-display);font-size:20px;}
+.sidebar-logo p{font-size:11px;color:var(--text3);margin-top:2px;}
+.nav-group{padding:10px 0;}
+.nav-group-label{font-size:10px;font-weight:600;color:var(--text3);padding:0 18px 4px;letter-spacing:.07em;text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 18px;font-size:13px;color:var(--text2);cursor:pointer;border-left:2px solid transparent;transition:all .12s;}
+.nav-item:hover{background:var(--bg);color:var(--text);}
+.nav-item.active{background:var(--blue-bg);color:var(--blue);border-left-color:var(--blue);font-weight:500;}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;}
+.sidebar-footer{margin-top:auto;padding:14px 18px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.user-av{width:32px;height:32px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.btn-logout{margin-left:auto;font-size:11px;color:var(--text3);background:none;border:1px solid var(--border2);border-radius:6px;padding:3px 8px;}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.topbar-title{font-size:17px;font-weight:600;}
+.topbar-sub{font-size:12px;color:var(--text3);margin-top:1px;}
+.topbar-actions{display:flex;gap:8px;}
+.page-body{flex:1;overflow-y:auto;padding:22px 24px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;border:none;cursor:pointer;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:#163d80;}
+.btn-outline{background:transparent;color:var(--text2);border:1px solid var(--border2);}
+.btn-outline:hover{background:var(--bg);}
+.btn-sm{padding:4px 10px;font-size:12px;}
+.btn-green{background:var(--green-bg);color:var(--green);border:1px solid #97c459;}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.metric{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;}
+.metric-label{font-size:11px;color:var(--text3);margin-bottom:5px;}
+.metric-value{font-size:22px;font-weight:600;}
+.metric-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+.mv-blue{color:var(--blue);}.mv-green{color:var(--green);}.mv-red{color:var(--red);}.mv-amber{color:var(--amber);}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px;}
+.card-header{padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:space-between;}
+.card-title{font-size:13px;font-weight:600;}
+.card-sub{font-size:11px;color:var(--text3);}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{text-align:left;padding:9px 14px;font-size:11px;font-weight:600;color:var(--text3);border-bottom:1px solid var(--border);background:var(--surface2);white-space:nowrap;}
+td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg);}
+.cell-title{font-size:12px;font-weight:500;}
+.cell-sub{font-size:11px;color:var(--text3);margin-top:1px;}
+
+/* BADGES */
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap;}
+.badge-hc{background:var(--blue-bg);color:var(--blue);}
+.badge-sc{background:var(--purple-bg);color:var(--purple);}
+.badge-dc,.badge-sub,.badge-other{background:var(--teal-bg);color:var(--teal);}
+.badge-active{background:var(--green-bg);color:var(--green);}
+.badge-filed{background:var(--blue-bg);color:var(--blue);}
+.badge-disposed{background:var(--surface2);color:var(--text2);}
+.badge-awaiting{background:var(--amber-bg);color:var(--amber);}
+.badge-returned{background:var(--red-bg);color:var(--red);}
+.badge-represented{background:var(--blue-bg);color:var(--blue);}
+.badge-numbered{background:var(--green-bg);color:var(--green);}
+.badge-paid{background:var(--green-bg);color:var(--green);}
+.badge-partial{background:var(--amber-bg);color:var(--amber);}
+.badge-pending{background:var(--red-bg);color:var(--red);}
+.badge-advance{background:var(--blue-bg);color:var(--blue);}
+.badge-todo{background:var(--surface2);color:var(--text2);}
+.badge-inprogress{background:var(--blue-bg);color:var(--blue);}
+.badge-done{background:var(--green-bg);color:var(--green);}
+.badge-high{background:var(--red-bg);color:var(--red);}
+.badge-medium{background:var(--amber-bg);color:var(--amber);}
+.badge-low{background:var(--green-bg);color:var(--green);}
+.badge-chamber{background:var(--blue-bg);color:var(--blue);}
+.badge-referring{background:var(--purple-bg);color:var(--purple);}
+.badge-external{background:var(--teal-bg);color:var(--teal);}
+
+/* TABS */
+.page-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:20px;}
+.page-tab{font-size:13px;padding:10px 18px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;}
+.page-tab:hover{color:var(--text);}
+.page-tab.active{color:var(--blue);font-weight:600;border-bottom-color:var(--blue);}
+.tab-count{display:inline-block;background:var(--surface2);color:var(--text3);font-size:10px;padding:1px 6px;border-radius:10px;margin-left:5px;}
+.page-tab.active .tab-count{background:var(--blue-bg);color:var(--blue);}
+
+/* FILTERS */
+.filters{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.filter-btn{font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;}
+.filter-btn.active{background:var(--blue-bg);color:var(--blue);border-color:#85b7eb;font-weight:500;}
+.search-input{margin-left:auto;padding:6px 12px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--surface);font-size:12px;color:var(--text);width:200px;outline:none;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:1000;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border-radius:var(--radius-lg);width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
+.modal-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-size:15px;font-weight:600;}
+.modal-close{background:none;border:none;font-size:20px;color:var(--text3);padding:0 4px;}
+.modal-body{padding:20px;}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-field{margin-bottom:14px;}
+.form-field label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px;}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:8px 12px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg);font-size:13px;color:var(--text);outline:none;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--blue-mid);}
+.form-field textarea{resize:vertical;min-height:70px;}
+
+/* MISC */
+.empty-state{padding:48px;text-align:center;color:var(--text3);}
+.loading{padding:40px;text-align:center;color:var(--text3);}
+.spinner{width:20px;height:20px;border:2px solid var(--border2);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;margin-right:8px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--text);color:#fff;padding:10px 18px;border-radius:var(--radius);font-size:13px;opacity:0;transform:translateY(8px);transition:all .2s;pointer-events:none;}
+#toast.show{opacity:1;transform:translateY(0);}
+.dash-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;}
+.hear-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);}
+.hear-item:last-child{border-bottom:none;}
+.hear-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-r{background:#e24b4a;}.dot-a{background:#ef9f27;}.dot-g{background:#639922;}
+.hear-info{flex:1;min-width:0;}
+.hear-case{font-size:12px;font-weight:500;}
+.hear-court{font-size:11px;color:var(--text3);}
+.hear-date{font-size:11px;font-weight:500;flex-shrink:0;}
+.date-r{color:var(--red);}.date-a{color:var(--amber);}.date-g{color:var(--text3);}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.board-col{background:var(--surface2);border-radius:var(--radius-lg);padding:12px;}
+.board-col-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.board-col-title{font-size:12px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:7px;}
+.col-dot{width:8px;height:8px;border-radius:50%;}
+.task-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;border-left:3px solid transparent;}
+.task-card.ov{border-left-color:#e24b4a;}
+.task-card.td{border-left-color:#ef9f27;}
+.task-card.ok{border-left-color:#639922;}
+.tc-title{font-size:12px;font-weight:500;margin-bottom:4px;}
+.tc-meta{font-size:11px;color:var(--text3);margin-bottom:6px;}
+.tc-footer{display:flex;align-items:center;justify-content:space-between;}
+.tc-due{font-size:10px;}
+.due-ov{color:var(--red);font-weight:600;}.due-td{color:var(--amber);font-weight:600;}.due-ok{color:var(--text3);}
+.mini-avs{display:flex;}
+.mini-av{width:20px;height:20px;border-radius:50%;font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--surface);margin-left:-5px;}
+.mini-av:first-child{margin-left:0;}
+.people-layout{display:grid;grid-template-columns:1fr 300px;gap:16px;}
+.person-row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer;}
+.person-row:last-child{border-bottom:none;}
+.person-row:hover{background:var(--bg);}
+.person-row.sel{background:var(--blue-bg);}
+.person-av{width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.person-info{flex:1;min-width:0;}
+.person-name{font-size:13px;font-weight:500;}
+.person-meta{font-size:11px;color:var(--text3);margin-top:1px;}
+.prof-section{padding:12px 14px;border-bottom:1px solid var(--border);}
+.prof-section:last-child{border-bottom:none;}
+.prof-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.prof-row{display:flex;justify-content:space-between;padding:3px 0;}
+.prof-key{font-size:12px;color:var(--text3);}
+.prof-val{font-size:12px;font-weight:500;text-align:right;max-width:180px;}
+.prof-val.lnk{color:var(--blue-mid);}
+.tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:3px;margin:1px 2px 1px 0;}
+.tag-Drafting{background:var(--purple-bg);color:var(--purple);}
+.tag-Filing{background:var(--amber-bg);color:var(--amber);}
+.tag-Contesting{background:var(--red-bg);color:var(--red);}
+.tag-Research{background:var(--teal-bg);color:var(--teal);}
+.tag-Review{background:var(--blue-bg);color:var(--blue);}
+.tag-Misc{background:var(--surface2);color:var(--text2);}
+.tag-Stay{background:var(--red-bg);color:var(--red);}
+.tag-Condone\ delay{background:var(--amber-bg);color:var(--amber);}
+.tag-Exemption{background:var(--purple-bg);color:var(--purple);}
+.tag-Injunction{background:var(--blue-bg);color:var(--blue);}
+.tag-Vacation\ of\ stay{background:var(--teal-bg);color:var(--teal);}
+.tag-Direction{background:var(--green-bg);color:var(--green);}
+.add-mp-btn{font-size:10px;color:var(--blue-mid);background:none;border:1px solid #85b7eb;border-radius:3px;padding:1px 6px;cursor:pointer;margin-top:3px;}
+.take-btn{font-size:10px;background:var(--green-bg);color:var(--green);border:1px solid #97c459;border-radius:4px;padding:2px 8px;cursor:pointer;}
+.cal-grid-hdr{display:grid;grid-template-columns:repeat(7,1fr);background:var(--surface2);border-bottom:1px solid var(--border);}
+.cal-day-lbl{text-align:center;padding:8px 4px;font-size:11px;font-weight:600;color:var(--text3);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-cell{min-height:80px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:5px;cursor:pointer;}
+.cal-cell:hover{background:var(--bg);}
+.cal-cell:nth-child(7n){border-right:none;}
+.cal-cell.other{opacity:.3;}
+.cal-cell.today-cell{background:var(--blue-bg);}
+.cal-date{font-size:12px;font-weight:500;width:22px;height:22px;display:flex;align-items:center;justify-content:center;margin-bottom:3px;}
+.cal-cell.today-cell .cal-date{background:var(--blue);color:#fff;border-radius:50%;}
+.cal-ev{font-size:10px;padding:1px 5px;border-radius:3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ev-hc{background:var(--blue-bg);color:var(--blue);}
+.ev-sc{background:var(--purple-bg);color:var(--purple);}
+.ev-dc{background:var(--teal-bg);color:var(--teal);}
+.ev-today{background:var(--red-bg);color:var(--red);}
+</style>
+</head>
+<body>
+
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5z"/></svg>
+      </div>
+      <h1>Meimai Pro</h1>
+      <p>மெய்மை புரோ · Legal Chamber Management</p>
+    </div>
+    <div class="fg"><label>Email</label><input type="email" id="a-email" placeholder="your@email.com"/></div>
+    <div class="fg"><label>Password</label><input type="password" id="a-pass" placeholder="••••••••"/></div>
+    <div class="fg" id="a-name-grp" style="display:none"><label>Full Name</label><input type="text" id="a-name" placeholder="Adv. Your Name"/></div>
+    <button class="btn-auth" id="a-btn" onclick="handleAuth()">Sign In</button>
+    <div class="auth-err" id="a-err"></div>
+    <div class="auth-toggle"><span id="a-tog-txt">Don't have an account?</span> <a onclick="toggleMode()" id="a-tog-lnk">Sign up</a></div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="sidebar">
+    <div class="sidebar-logo"><h2>Meimai Pro</h2><p>மெய்மை புரோ</p></div>
+    <div class="nav-group">
+      <div class="nav-group-label">Main</div>
+      <div class="nav-item active" data-page="dashboard" onclick="go('dashboard')">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg>Dashboard
+      </div>
+      <div class="nav-item" data-page="cases" onclick="go('cases')">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 5h6M5 8h6M5 11h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Cases
+      </div>
+      <div class="nav-item" data-page="hearings" onclick="go('hearings')">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 1v4M11 1v4M1 7h14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Hearings
+      </div>
+      <div class="nav-item" data-page="tasks" onclick="go('tasks')">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="1" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2"/></svg>Tasks
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">People</div>
+      <div class="nav-item" data-page="clients" onclick="go('clients')">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Clients
+      </div>
+      <div class="nav-item" data-page="advocates" onclick="go('advocates')">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-2.761 2.239-5 5-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="11" cy="7" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M8 14c0-1.657 1.343-3 3-3s3 1.343 3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Advocates
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Team</div>
+      <div class="nav-item" data-page="teamwork" onclick="go('teamwork')">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="2" stroke="currentColor" stroke-width="1.2"/><circle cx="11" cy="5" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M1 13c0-2.209 1.791-4 4-4h6c2.209 0 4 1.791 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Teamwork
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Finance</div>
+      <div class="nav-item" data-page="billing" onclick="go('billing')">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 7h14" stroke="currentColor" stroke-width="1.2"/><path d="M5 10.5h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Billing
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-av" id="s-av">?</div>
+      <div><div id="s-name" style="font-size:12px;font-weight:500">Loading...</div><div id="s-role" style="font-size:11px;color:var(--text3)">Advocate</div></div>
+      <button class="btn-logout" onclick="logout()">Out</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div><div class="topbar-title" id="pg-title">Dashboard</div><div class="topbar-sub" id="pg-sub"></div></div>
+      <div class="topbar-actions" id="pg-actions"></div>
+    </div>
+    <div class="page-body" id="pg-body"><div class="loading"><span class="spinner"></span>Loading...</div></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeMod()">
+  <div class="modal" id="modal-content"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+// ── CONFIG ──
+const URL_ = 'https://xqytkedleobbqlpabzpw.supabase.co';
+const KEY_ = 'sb_publishable_rYE-_KHhpSwKIGeT6o_vtg_aHveIxzW';
+
+// ── SUPABASE REST API (no library needed) ──
+let _session = null;
+
+async function sbFetch(path, opts={}) {
+  const headers = {
+    'Content-Type': 'application/json',
+    'apikey': KEY_,
+    'Authorization': `Bearer ${_session?.access_token || KEY_}`,
+    'Prefer': 'return=representation',
+    ...opts.headers
+  };
+  const r = await fetch(`${URL_}/rest/v1/${path}`, { ...opts, headers });
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    throw new Error(e.message || e.error_description || r.statusText);
+  }
+  const txt = await r.text();
+  return txt ? JSON.parse(txt) : [];
+}
+
+async function sbAuth(action, body) {
+  const r = await fetch(`${URL_}/auth/v1/${action}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': KEY_ },
+    body: JSON.stringify(body)
+  });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error_description || d.msg || 'Auth error');
+  return d;
+}
+
+async function sbGetSession() {
+  const stored = localStorage.getItem('mp_session');
+  if (!stored) return null;
+  try {
+    const s = JSON.parse(stored);
+    if (s.expires_at && Date.now() / 1000 > s.expires_at - 60) {
+      // refresh
+      const r = await fetch(`${URL_}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': KEY_ },
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+      if (r.ok) { const d = await r.json(); localStorage.setItem('mp_session', JSON.stringify(d)); return d; }
+      localStorage.removeItem('mp_session'); return null;
+    }
+    return s;
+  } catch { return null; }
+}
+
+// ── HELPERS ──
+function toast(msg, dur=3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+function ld() { return `<div class="loading"><span class="spinner"></span>Loading...</div>`; }
+function empty(m='No records found') { return `<div class="empty-state"><p>${m}</p></div>`; }
+function fmt(d) { if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+function fmtS(d) { if(!d) return '—'; const dt=new Date(d),t=new Date(); return dt.toDateString()===t.toDateString()?'Today':dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short'}); }
+function isOv(d) { return d && new Date(d)<new Date() && new Date(d).toDateString()!==new Date().toDateString(); }
+function isTd(d) { return d && new Date(d).toDateString()===new Date().toDateString(); }
+function ini(n) { return (n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2); }
+const AV_C = ['#e8eef9:#1a4fa0','#e4f2ea:#1e6b3a','#eeebfc:#3d2e8a','#fdf0dc:#7a4a0a','#fdeaea:#8b1f1f','#e0f2ed:#0d5c4a'];
+function avS(n) { const i=(n?.charCodeAt(0)||0)%AV_C.length; const[bg,c]=AV_C[i].split(':'); return `background:${bg};color:${c}`; }
+function cBadge(court) {
+  const m={'Madras HC':'hc','Supreme Court':'sc','City Civil Court':'dc','District Court':'dc','Subordinate Court':'dc','Other':'other'};
+  return `<span class="badge badge-${m[court]||'other'}">${court}</span>`;
+}
+
+// ── AUTH ──
+let authMode = 'signin';
+let currentAdv = null;
+
+function toggleMode() {
+  authMode = authMode==='signin'?'signup':'signin';
+  document.getElementById('a-btn').textContent = authMode==='signin'?'Sign In':'Create Account';
+  document.getElementById('a-tog-txt').textContent = authMode==='signin'?"Don't have an account?":'Already have an account?';
+  document.getElementById('a-tog-lnk').textContent = authMode==='signin'?'Sign up':'Sign in';
+  document.getElementById('a-name-grp').style.display = authMode==='signup'?'block':'none';
+  document.getElementById('a-err').textContent='';
+}
+
+async function handleAuth() {
+  const email = document.getElementById('a-email').value.trim();
+  const pass = document.getElementById('a-pass').value;
+  const errEl = document.getElementById('a-err');
+  errEl.textContent='';
+  if(!email||!pass){errEl.textContent='Please enter email and password.';return;}
+  try {
+    if(authMode==='signup') {
+      const name = document.getElementById('a-name').value.trim();
+      if(!name){errEl.textContent='Please enter your full name.';return;}
+      const d = await sbAuth('signup',{email,password:pass});
+      if(d.user) {
+        _session = d;
+        localStorage.setItem('mp_session', JSON.stringify(d));
+        await sbFetch('advocates', {method:'POST', body:JSON.stringify({full_name:name,email,type:'chamber',role:'junior',auth_user_id:d.user.id})});
+        toast('Account created! Signing you in...');
+        await loadUser(d);
+      }
+    } else {
+      const d = await sbAuth('token?grant_type=password',{email,password:pass});
+      _session = d;
+      localStorage.setItem('mp_session', JSON.stringify(d));
+      await loadUser(d);
+    }
+  } catch(e) { errEl.textContent = e.message; }
+}
+
+async function loadUser(session) {
+  _session = session;
+  const email = session.user?.email;
+  try {
+    const data = await sbFetch(`advocates?email=eq.${encodeURIComponent(email)}&limit=1`);
+    currentAdv = data[0]||null;
+  } catch {}
+  if(currentAdv) {
+    document.getElementById('s-av').textContent = ini(currentAdv.full_name);
+    document.getElementById('s-av').style.cssText = avS(currentAdv.full_name)+';width:32px;height:32px;border-radius:50%;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+    document.getElementById('s-name').textContent = currentAdv.full_name;
+    document.getElementById('s-role').textContent = currentAdv.role==='senior'?'Senior Advocate':'Advocate';
+  }
+  document.getElementById('auth-screen').style.display='none';
+  document.getElementById('app').classList.add('visible');
+  go('dashboard');
+}
+
+async function logout() {
+  _session=null; currentAdv=null;
+  localStorage.removeItem('mp_session');
+  location.reload();
+}
+
+// ── NAVIGATION ──
+function go(page) {
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
+  const titles={dashboard:'Dashboard',cases:'Cases',hearings:'Hearings',tasks:'Tasks',clients:'Clients',advocates:'Advocates',teamwork:'Teamwork',billing:'Billing'};
+  document.getElementById('pg-title').textContent=titles[page]||page;
+  document.getElementById('pg-body').innerHTML=ld();
+  document.getElementById('pg-actions').innerHTML='';
+  ({dashboard:pgDash,cases:pgCases,hearings:pgHearings,tasks:pgTasks,clients:pgClients,advocates:pgAdvocates,teamwork:pgTeamwork,billing:pgBilling})[page]?.();
+}
+
+// ── MODAL ──
+function openMod(html){document.getElementById('modal-content').innerHTML=html;document.getElementById('modal-overlay').classList.add('open');}
+function closeMod(){document.getElementById('modal-overlay').classList.remove('open');}
+
+// ═══════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════
+async function pgDash() {
+  document.getElementById('pg-sub').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  try {
+    const [cases,hearings,tasks,billing] = await Promise.all([
+      sbFetch('cases?select=id,status'),
+      sbFetch('hearings?select=id,hearing_date,case_id,cases(title,court)&order=hearing_date'),
+      sbFetch('tasks?select=id,status,due_date'),
+      sbFetch('billing?select=total_fee,amount_paid')
+    ]);
+    const today=new Date().toISOString().split('T')[0];
+    const todayH=hearings.filter(h=>h.hearing_date===today);
+    const pending=tasks.filter(t=>t.status!=='done');
+    const outstanding=billing.reduce((s,b)=>s+(Number(b.total_fee)-Number(b.amount_paid)),0);
+    const upcoming=hearings.filter(h=>h.hearing_date>=today).slice(0,5);
+    document.getElementById('pg-body').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Total cases</div><div class="metric-value mv-blue">${cases.length}</div><div class="metric-sub">All courts</div></div>
+      <div class="metric"><div class="metric-label">Today's hearings</div><div class="metric-value mv-red">${todayH.length}</div><div class="metric-sub">${today}</div></div>
+      <div class="metric"><div class="metric-label">Pending tasks</div><div class="metric-value">${pending.length}</div><div class="metric-sub">${tasks.filter(t=>isOv(t.due_date)&&t.status!=='done').length} overdue</div></div>
+      <div class="metric"><div class="metric-label">Fees outstanding</div><div class="metric-value mv-amber">₹${outstanding.toLocaleString('en-IN')}</div><div class="metric-sub">Total due</div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Upcoming hearings</span></div>
+        ${upcoming.map(h=>{const d=Math.ceil((new Date(h.hearing_date)-new Date())/(864e5));const dc=d<=0?'dot-r':d<=3?'dot-a':'dot-g';const dd=d<=0?'date-r':d<=3?'date-a':'date-g';return`<div class="hear-item"><div class="hear-dot ${dc}"></div><div class="hear-info"><div class="hear-case">${h.cases?.title||'—'}</div><div class="hear-court">${h.cases?.court||''}</div></div><div class="hear-date ${dd}">${fmtS(h.hearing_date)}</div></div>`;}).join('')||empty('No upcoming hearings')}
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-header"><span class="card-title">Today</span><span class="card-sub" style="color:var(--red)">${todayH.length} hearings</span></div>
+          ${todayH.map(h=>`<div class="hear-item"><div class="hear-dot dot-r"></div><div class="hear-info"><div class="hear-case">${h.cases?.title||'—'}</div><div class="hear-court">${h.cases?.court||''}</div></div></div>`).join('')||empty('No hearings today')}
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Overdue tasks</span></div>
+          ${tasks.filter(t=>isOv(t.due_date)&&t.status!=='done').slice(0,4).map(t=>`<div class="hear-item"><div class="hear-dot dot-r"></div><div class="hear-info"><div class="hear-case">${t.title||'Task'}</div></div><div class="hear-date date-r">${fmt(t.due_date)}</div></div>`).join('')||empty('No overdue tasks')}
+        </div>
+      </div>
+    </div>`;
+  } catch(e){document.getElementById('pg-body').innerHTML=`<div class="empty-state"><p>Error loading: ${e.message}</p></div>`;}
+}
+
+// ═══════════════════════════════════════
+// CASES
+// ═══════════════════════════════════════
+async function pgCases(tab='all') {
+  document.getElementById('pg-sub').textContent='All courts · Case management';
+  document.getElementById('pg-actions').innerHTML=`<button class="btn btn-primary" onclick="addCase()">+ New case</button>`;
+  try {
+    const cases=await sbFetch('cases?select=*,clients(full_name),advocates!cases_referred_by_fkey(full_name)&order=created_at.desc');
+    const tabs=[{id:'all',label:'All cases',data:cases},{id:'filed',label:'Cases filed',data:cases.filter(c=>c.tab==='filed')},{id:'active',label:'Active hearings',data:cases.filter(c=>c.tab==='active'||!c.tab)},{id:'disposed',label:'Disposed',data:cases.filter(c=>c.tab==='disposed')}];
+    let html=`<div class="page-tabs">${tabs.map(t=>`<div class="page-tab ${tab===t.id?'active':''}" onclick="pgCases('${t.id}')">${t.label} <span class="tab-count">${t.data.length}</span></div>`).join('')}</div>`;
+    if(tab==='filed'){html+=await filedTabHtml();}
+    else {
+      const cur=tabs.find(t=>t.id===tab);
+      html+=`<div class="card"><div class="table-wrap"><table><thead><tr><th>Case title</th><th>Court</th><th>Case no.</th><th>Client</th><th>Referred by</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      ${cur.data.length?cur.data.map(c=>`<tr><td><div class="cell-title">${c.title}</div></td><td>${cBadge(c.court)}</td><td><div class="cell-sub">${c.case_number||c.filing_number||'—'}</div></td><td><div class="cell-sub">${c.city||'—'}</div></td><td><div class="cell-sub">${c.clients?.full_name||'—'}</div></td><td><div class="cell-sub">${c.advocates?.full_name||'Direct'}</div></td><td><span class="badge badge-${c.status||'active'}">${c.status||'active'}</span></td></tr>`).join(''):`<tr><td colspan="6">${empty()}</td></tr>`}
+      </tbody></table></div></div>`;
+    }
+    document.getElementById('pg-body').innerHTML=html;
+  } catch(e){document.getElementById('pg-body').innerHTML=`<div class="empty-state"><p>Error: ${e.message}</p></div>`;}
+}
+
+async function filedTabHtml(){
+  const [filed,mps]=await Promise.all([
+    sbFetch('cases_filed?select=*,cases(title,court,clients(full_name))&order=created_at.desc'),
+    sbFetch('misc_petitions?select=*,cases(title,court)&order=created_at.desc')
+  ]);
+  return `
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Filed total</div><div class="metric-value mv-blue">${filed.length}</div></div>
+    <div class="metric"><div class="metric-label">Awaiting number</div><div class="metric-value mv-amber">${filed.filter(x=>x.filing_status==='awaiting').length}</div></div>
+    <div class="metric"><div class="metric-label">Returned</div><div class="metric-value mv-red">${filed.filter(x=>x.filing_status==='returned').length}</div></div>
+    <div class="metric"><div class="metric-label">Numbered</div><div class="metric-value mv-green">${filed.filter(x=>x.filing_status==='numbered').length}</div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Main petitions filed</span><button class="btn btn-primary btn-sm" onclick="addFiled()">+ Add filing</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Case</th><th>Court</th><th>Date of filing</th><th>Date of return</th><th>Last date to re-present</th><th>Date re-presented</th><th>Filing no. → Case no.</th><th>Status</th><th>MPs</th></tr></thead><tbody>
+    ${filed.length?filed.map(x=>{
+      const cMps=mps.filter(m=>m.case_id===x.case_id);
+      const ldc=isOv(x.last_date_representation)?'style="color:var(--red);font-weight:600"':isTd(x.last_date_representation)?'style="color:var(--amber);font-weight:600"':'';
+      return`<tr><td><div class="cell-title">${x.cases?.title||'—'}</div><div class="cell-sub">${x.cases?.clients?.full_name||''}</div></td><td>${cBadge(x.cases?.court||'Other')}</td><td><span class="cell-sub">${fmt(x.date_of_filing)}</span></td><td><span class="cell-sub">${fmt(x.date_of_return)}</span></td><td><span ${ldc}>${fmt(x.last_date_representation)}</span></td><td><span class="cell-sub">${fmt(x.date_represented)}</span></td>
+      <td>${x.filing_number?`<span style="font-size:11px;font-weight:600;color:var(--blue)">${x.filing_number}</span>`:''}<div style="font-size:11px;color:var(--text3)">${x.filing_status==='numbered'?'Numbered':'Awaiting case no.'}</div></td>
+      <td><span class="badge badge-${x.filing_status}">${x.filing_status}</span></td>
+      <td>${cMps.map(m=>`<span class="tag tag-${m.mp_type}">${m.mp_type||'MP'}</span>`).join('')}<button class="add-mp-btn" onclick="addMP('${x.case_id}','${x.id}')">+ Add MP</button></td></tr>`;
+    }).join(''):`<tr><td colspan="9">${empty('No filing records. Click + Add filing.')}</td></tr>`}
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Miscellaneous petitions — filing status</span></div>
+    <div class="table-wrap"><table><thead><tr><th>MP title</th><th>Type</th><th>Court</th><th>Date of filing</th><th>Date of return</th><th>Last date to re-present</th><th>Date re-presented</th><th>Filing no. → MP no.</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    ${mps.length?mps.map(m=>{
+      const ldc=isOv(m.last_date_representation)?'style="color:var(--red);font-weight:600"':isTd(m.last_date_representation)?'style="color:var(--amber);font-weight:600"':'';
+      return`<tr><td><div class="cell-title">${m.title}</div><div class="cell-sub">In: ${m.cases?.title||'—'}</div></td><td><span class="tag tag-${m.mp_type}">${m.mp_type||'—'}</span></td><td>${cBadge(m.cases?.court||'Other')}</td><td><span class="cell-sub">${fmt(m.date_of_filing)}</span></td><td><span class="cell-sub">${fmt(m.date_of_return)}</span></td><td><span ${ldc}>${fmt(m.last_date_representation)}</span></td><td><span class="cell-sub">${fmt(m.date_represented)}</span></td>
+      <td>${m.filing_number?`<span style="font-size:11px;font-weight:600;color:var(--blue)">${m.filing_number}</span>`:''}<div style="font-size:11px;color:var(--text3)">${m.mp_number||'Awaiting MP no.'}</div></td>
+      <td><span class="badge badge-${m.filing_status}">${m.filing_status}</span></td></tr>`;
+    }).join(''):`<tr><td colspan="9">${empty('No MPs filed yet.')}</td></tr>`}
+    </tbody></table></div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════
+// HEARINGS
+// ═══════════════════════════════════════
+async function pgHearings(){
+  document.getElementById('pg-sub').textContent='Hearings calendar';
+  document.getElementById('pg-actions').innerHTML=`<button class="btn btn-primary" onclick="addHearing()">+ Add hearing</button>`;
+  try {
+    const hearings=await sbFetch('hearings?select=*,cases(title,court)&order=hearing_date');
+    const today=new Date(),year=today.getFullYear(),month=today.getMonth();
+    const todayStr=today.toISOString().split('T')[0];
+    const firstDay=new Date(year,month,1).getDay();
+    const daysInMonth=new Date(year,month+1,0).getDate();
+    const monthName=today.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+    const todayH=hearings.filter(h=>h.hearing_date===todayStr);
+    const upcoming=hearings.filter(h=>h.hearing_date>=todayStr).slice(0,6);
+    let cells='';
+    for(let i=0;i<firstDay;i++) cells+=`<div class="cal-cell other"></div>`;
+    for(let d=1;d<=daysInMonth;d++){
+      const ds=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const dh=hearings.filter(h=>h.hearing_date===ds);
+      const isT=ds===todayStr;
+      cells+=`<div class="cal-cell ${isT?'today-cell':''}"><div class="cal-date">${d}</div>
+      ${dh.slice(0,2).map(h=>{const ec=isT?'ev-today':h.cases?.court==='Madras HC'?'ev-hc':h.cases?.court==='Supreme Court'?'ev-sc':'ev-dc';return`<div class="cal-ev ${ec}">${h.cases?.title||'Hearing'}</div>`;}).join('')}
+      ${dh.length>2?`<div style="font-size:10px;color:var(--text3)">+${dh.length-2}</div>`:''}</div>`;
+    }
+    document.getElementById('pg-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 280px;gap:16px">
+      <div class="card">
+        <div class="card-header"><span class="card-title">${monthName}</span></div>
+        <div class="cal-grid-hdr">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="cal-day-lbl">${d}</div>`).join('')}</div>
+        <div class="cal-grid">${cells}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Today</span><span class="card-sub" style="color:var(--red)">${todayH.length} hearings</span></div>
+          ${todayH.map(h=>`<div class="hear-item"><div class="hear-dot dot-r"></div><div class="hear-info"><div class="hear-case">${h.cases?.title||'—'}</div><div class="hear-court">${h.cases?.court||''} ${h.court_hall?'· Hall '+h.court_hall:''}</div></div>${h.hearing_time?`<div class="hear-date date-r">${h.hearing_time.slice(0,5)}</div>`:''}</div>`).join('')||empty('No hearings today')}
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Upcoming</span></div>
+          ${upcoming.map(h=>{const d=Math.ceil((new Date(h.hearing_date)-new Date())/864e5);const dc=d<=0?'dot-r':d<=3?'dot-a':'dot-g';const dd=d<=0?'date-r':d<=3?'date-a':'date-g';return`<div class="hear-item"><div class="hear-dot ${dc}"></div><div class="hear-info"><div class="hear-case">${h.cases?.title||'—'}</div><div class="hear-court">${h.cases?.court||''}</div></div><div class="hear-date ${dd}">${fmtS(h.hearing_date)}</div></div>`;}).join('')||empty('No upcoming hearings')}
+        </div>
+      </div>
+    </div>`;
+  } catch(e){document.getElementById('pg-body').innerHTML=`<div class="empty-state"><p>Error: ${e.message}</p></div>`;}
+}
+
+// ═══════════════════════════════════════
+// TASKS
+// ═══════════════════════════════════════
+async function pgTasks(){
+  document.getElementById('pg-sub').textContent='Drafting · filing · contesting';
+  document.getElementById('pg-actions').innerHTML=`<button class="btn btn-primary" onclick="addTask()">+ New task</button>`;
+  try {
+    const tasks=await sbFetch('tasks?select=*,cases(title,court),task_advocates(advocate_id,advocates(full_name))&order=created_at.desc');
+    const todo=tasks.filter(t=>t.status==='todo');
+    const inprog=tasks.filter(t=>t.status==='inprogress');
+    const done=tasks.filter(t=>t.status==='done');
+    function tc(t){
+      const as=t.task_advocates||[];
+      const cls=t.status!=='done'&&isOv(t.due_date)?'ov':isTd(t.due_date)&&t.status!=='done'?'td':'ok';
+      const dl=isOv(t.due_date)&&t.status!=='done'?`<span class="tc-due due-ov">Overdue·${fmt(t.due_date)}</span>`:isTd(t.due_date)&&t.status!=='done'?`<span class="tc-due due-td">Due today</span>`:`<span class="tc-due due-ok">${fmt(t.due_date)}</span>`;
+      return`<div class="task-card ${cls}"><div class="tc-title">${t.title}</div><div class="tc-meta">${t.cases?.title||'No case'}</div><div style="margin-bottom:6px"><span class="tag tag-${t.task_type||'Misc'}">${t.task_type||'Misc'}</span><span class="badge badge-${t.priority||'medium'}" style="font-size:10px">${t.priority||'medium'}</span></div><div class="tc-footer">${dl}<div class="mini-avs">${as.map(a=>`<div class="mini-av" style="${avS(a.advocates?.full_name)}">${ini(a.advocates?.full_name)}</div>`).join('')}${!as.length?`<span style="font-size:10px;color:var(--text3);font-style:italic">Unassigned</span>`:''}</div></div></div>`;
+    }
+    document.getElementById('pg-body').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Total tasks</div><div class="metric-value mv-blue">${tasks.length}</div></div>
+      <div class="metric"><div class="metric-label">Overdue</div><div class="metric-value mv-red">${tasks.filter(t=>isOv(t.due_date)&&t.status!=='done').length}</div></div>
+      <div class="metric"><div class="metric-label">In progress</div><div class="metric-value mv-blue">${inprog.length}</div></div>
+      <div class="metric"><div class="metric-label">Completed</div><div class="metric-value mv-green">${done.length}</div></div>
+    </div>
+    <div class="board">
+      <div class="board-col"><div class="board-col-hdr"><div class="board-col-title"><div class="col-dot" style="background:#888"></div>To do <span class="tab-count">${todo.length}</span></div></div>${todo.map(tc).join('')||`<div style="font-size:12px;color:var(--text3);text-align:center;padding:20px">No tasks</div>`}</div>
+      <div class="board-col"><div class="board-col-hdr"><div class="board-col-title"><div class="col-dot" style="background:var(--blue)"></div>In progress <span class="tab-count">${inprog.length}</span></div></div>${inprog.map(tc).join('')||`<div style="font-size:12px;color:var(--text3);text-align:center;padding:20px">No tasks</div>`}</div>
+      <div class="board-col"><div class="board-col-hdr"><div class="board-col-title"><div class="col-dot" style="background:var(--green)"></div>Done <span class="tab-count">${done.length}</span></div></div>${done.map(t=>`<div style="opacity:.6">${tc(t)}</div>`).join('')||`<div style="font-size:12px;color:var(--text3);text-align:center;padding:20px">Nothing done yet</div>`}</div>
+    </div>`;
+  } catch(e){document.getElementById('pg-body').innerHTML=`<div class="empty-state"><p>Error: ${e.message}</p></div>`;}
+}
+
+// ═══════════════════════════════════════
+// CLIENTS
+// ═══════════════════════════════════════
+async function pgClients(selId=null){
+  document.getElementById('pg-sub').textContent='Client directory';
+  document.getElementById('pg-actions').innerHTML=`<button class="btn btn-primary" onclick="addClient()">+ Add client</button>`;
+  try {
+    const clients=await sbFetch('clients?select=*,advocates(full_name),cases(id,title,court,case_number)&order=full_name');
+    const sel=selId||clients[0]?.id;
+    const sc=clients.find(c=>c.id===sel);
+    function prof(c){
+      if(!c) return '<div class="empty-state"><p>Select a client</p></div>';
+      return`<div class="card">
+        <div style="padding:16px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px">
+          <div style="width:48px;height:48px;border-radius:50%;${avS(c.full_name)};font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ini(c.full_name)}</div>
+          <div style="flex:1"><div style="font-size:15px;font-weight:600">${c.full_name}</div><div style="font-size:12px;color:var(--text3)">${c.cases?.length||0} cases</div>
+          <div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-outline btn-sm" onclick="editClient('${c.id}')">Edit</button></div></div>
+        </div>
+        <div class="prof-section"><div class="prof-label">Contact</div>
+          <div class="prof-row"><span class="prof-key">Mobile</span><span class="prof-val lnk">${c.mobile||'—'}</span></div>
+          <div class="prof-row"><span class="prof-key">Alt mobile</span><span class="prof-val">${c.alt_mobile||'—'}</span></div>
+          <div class="prof-row"><span class="prof-key">Email</span><span class="prof-val lnk">${c.email||'—'}</span></div>
+          <div class="prof-row"><span class="prof-key">Address</span><span class="prof-val" style="max-width:160px;text-align:right;font-size:11px">${c.address||'—'}</span></div>
+        </div>
+        <div class="prof-section"><div class="prof-label">Referral</div>
+          <div class="prof-row"><span class="prof-key">Referred by</span><span class="prof-val lnk">${c.advocates?.full_name||'Direct client'}</span></div>
+        </div>
+        <div class="prof-section"><div class="prof-label">Cases (${c.cases?.length||0})</div>
+          ${(c.cases||[]).map(cs=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)">${cBadge(cs.court)}<div style="flex:1;min-width:0;font-size:11px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${cs.title}</div></div>`).join('')||'<div style="font-size:12px;color:var(--text3)">No cases</div>'}
+        </div>
+        ${c.notes?`<div class="prof-section"><div class="prof-label">Notes</div><div style="background:var(--surface2);border-radius:var(--radius);padding:10px;font-size:12px;color:var(--text2);line-height:1.6">${c.notes}</div></div>`:''}
+      </div>`;
+    }
+    document.getElementById('pg-body').innerHTML=`
+    <div class="people-layout">
+      <div class="card">
+        <div class="card-header"><span class="card-title">All clients</span><span class="card-sub">${clients.length} total</span></div>
+        ${clients.map(c=>`<div class="person-row ${c.id===sel?'sel':''}" onclick="pgClients('${c.id}')">
+          <div class="person-av" style="${avS(c.full_name)}">${ini(c.full_name)}</div>
+          <div class="person-info"><div class="person-name">${c.full_name}</div><div class="person-meta">${c.mobile||'No phone'} · ${c.advocates?.full_name?'Ref: '+c.advocates.full_name:'Direct'}</div></div>
+          <div style="text-align:right;flex-shrink:0"><div style="font-size:11px;font-weight:500;color:var(--blue)">${c.cases?.length||0} cases</div></div>
+        </div>`).join('')||empty('No clients yet.')}
+      </div>
+      <div>${prof(sc)}</div>
+    </div>`;
+  } catch(e){document.getElementById('pg-body').innerHTML=`<div class="empty-state"><p>Error: ${e.message}</p></div>`;}
+}
+
+// ═══════════════════════════════════════
+// ADVOCATES
+// ═══════════════════════════════════════
+async function pgAdvocates(selId=null){
+  document.getElementById('pg-sub').textContent='Chamber team · referring · external';
+  document.getElementById('pg-actions').innerHTML=`<button class="btn btn-primary" onclick="addAdvocate()">+ Add advocate</button>`;
+  try {
+    const advs=await sbFetch('advocates?select=*&order=full_name');
+    const sel=selId||advs[0]?.id;
+    const sa=advs.find(a=>a.id===sel);
+    function prof(a){
+      if(!a) return '<div class="empty-state"><p>Select an advocate</p></div>';
+      return`<div class="card">
+        <div style="padding:16px 14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px">
+          <div style="width:48px;height:48px;border-radius:50%;${avS(a.full_name)};font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ini(a.full_name)}</div>
+          <div style="flex:1"><div style="font-size:15px;font-weight:600">${a.full_name}</div><div style="font-size:12px;color:var(--text3)">${a.role==='senior'?'Senior Advocate':'Advocate'}</div>
+          <span class="badge badge-${a.type||'chamber'}" style="margin-top:4px;display:inline-block">${a.type||'chamber'}</span>
+          <div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-outline btn-sm" onclick="editAdvocate('${a.id}')">Edit</button></div></div>
+        </div>
+        <div class="prof-section"><div class="prof-label">Contact & enrollment</div>
+          <div class="prof-row"><span class="prof-key">Mobile</span><span class="prof-val lnk">${a.mobile||'—'}</span></div>
+          <div class="prof-row"><span class="prof-key">Email</span><span class="prof-val lnk">${a.email||'—'}</span></div>
+          <div class="prof-row"><span class="prof-key">Bar No.</span><span class="prof-val">${a.bar_number||'—'}</span></div>
+          <div class="prof-row"><span class="prof-key">Enrolled on</span><span class="prof-val">${fmt(a.enrolled_on)}</span></div>
+          <div class="prof-row"><span class="prof-key">Chamber</span><span class="prof-val">${a.chamber_room||'—'}</span></div>
+        </div>
+        ${a.notes?`<div class="prof-section"><div class="prof-label">Notes</div><div style="background:var(--surface2);border-radius:var(--radius);padding:10px;font-size:12px;color:var(--text2);line-height:1.6">${a.notes}</div></div>`:''}
+      </div>`;
+    }
+    function grp(label,list){
+      if(!list.length) return '';
+      return`<div style="padding:7px 14px;background:var(--surface2);border-bottom:1px solid var(--border)"><span style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">${label}</span></div>
+      ${list.map(a=>`<div class="person-row ${a.id===sel?'sel':''}" onclick="pgAdvocates('${a.id}')">
+        <div class="person-av" style="${avS(a.full_name)}">${ini(a.full_name)}</div>
+        <div class="person-info"><div class="person-name">${a.full_name} <span class="badge badge-${a.type||'chamber'}" style="margin-left:4px">${a.type||'chamber'}</span></div><div class="person-meta">${a.bar_number||'No bar no.'} · ${a.mobile||'No phone'}</div></div>
+      </div>`).join('')}`;
+    }
+    document.getElementById('pg-body').innerHTML=`
+    <div class="people-layout">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Advocates directory</span><span class="card-sub">${advs.length} total</span></div>
+        ${grp('Chamber team',advs.filter(a=>a.type==='chamber'))}
+        ${grp('Referring advocates',advs.filter(a=>a.type==='referring'))}
+        ${grp('External counsel',advs.filter(a=>a.type==='external'))}
+        ${!advs.length?empty('No advocates yet.'):''}
+      </div>
+      <div>${prof(sa)}</div>
+    </div>`;
+  } catch(e){document.getElementById('pg-body').innerHTML=`<div class="empty-state"><p>Error: ${e.message}</p></div>`;}
+}
+
+// ═══════════════════════════════════════
+// BILLING
+// ═══════════════════════════════════════
+async function pgBilling(){
+  document.getElementById('pg-sub').textContent='Fees · invoices · payments';
+  document.getElementById('pg-actions').innerHTML=`<button class="btn btn-primary" onclick="addBilling()">+ New invoice</button>`;
+  try {
+    const bills=await sbFetch('billing?select=*,clients(full_name,mobile),cases(title,court)&order=created_at.desc');
+    const total=bills.reduce((s,b)=>s+Number(b.total_fee),0);
+    const paid=bills.reduce((s,b)=>s+Number(b.amount_paid),0);
+    const outstanding=total-paid;
+    document.getElementById('pg-body').innerHTML=`
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Total billed</div><div class="metric-value mv-green">₹${total.toLocaleString('en-IN')}</div></div>
+      <div class="metric"><div class="metric-label">Amount received</div><div class="metric-value mv-green">₹${paid.toLocaleString('en-IN')}</div></div>
+      <div class="metric"><div class="metric-label">Outstanding</div><div class="metric-value mv-red">₹${outstanding.toLocaleString('en-IN')}</div></div>
+      <div class="metric"><div class="metric-label">Invoices</div><div class="metric-value">${bills.length}</div></div>
+    </div>
+    <div class="card"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Case</th><th>Invoice date</th><th>Total fee</th><th>Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    ${bills.length?bills.map(b=>{
+      const bal=Number(b.total_fee)-Number(b.amount_paid);
+      const st=Number(b.amount_paid)===0?'pending':Number(b.amount_paid)>=Number(b.total_fee)?Number(b.amount_paid)>Number(b.total_fee)?'advance':'paid':'partial';
+      return`<tr><td><div class="cell-title">${b.clients?.full_name||'—'}</div><div class="cell-sub">${b.clients?.mobile||''}</div></td><td><div class="cell-sub">${b.cases?.title||'—'}</div></td><td><div class="cell-sub">${fmt(b.invoice_date)}</div></td><td style="font-weight:500">₹${Number(b.total_fee).toLocaleString('en-IN')}</td><td style="color:var(--green);font-weight:500">₹${Number(b.amount_paid).toLocaleString('en-IN')}</td><td style="color:${bal>0?'var(--red)':'var(--text3)'}">₹${Math.abs(bal).toLocaleString('en-IN')}</td><td><span class="badge badge-${st}">${st}</span></td><td><button class="btn btn-outline btn-sm" onclick="editBilling('${b.id}')">Edit</button></td></tr>`;
+    }).join(''):`<tr><td colspan="7">${empty('No invoices yet.')}</td></tr>`}
+    </tbody></table></div></div>`;
+  } catch(e){document.getElementById('pg-body').innerHTML=`<div class="empty-state"><p>Error: ${e.message}</p></div>`;}
+}
+
+// ═══════════════════════════════════════
+// TEAMWORK
+// ═══════════════════════════════════════
+async function pgTeamwork(){
+  document.getElementById('pg-sub').textContent='Assignments · workload · activity';
+  try {
+    const [advs,caseAdvs,activity,notifs]=await Promise.all([
+      sbFetch('advocates?select=*&eq.type=chamber').catch(()=>sbFetch('advocates?select=*&type=eq.chamber')).catch(()=>sbFetch('advocates?select=*')),
+      sbFetch('case_advocates?select=*,cases(title,court),advocates(full_name)').catch(()=>[]),
+      sbFetch('activity_feed?select=*,advocates(full_name)&order=created_at.desc&limit=10').catch(()=>[]),
+      currentAdv?sbFetch(`notifications?select=*&to_advocate_id=eq.${currentAdv.id}&order=created_at.desc&limit=10`).catch(()=>[]):[]
+    ]);
+    document.getElementById('pg-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin-bottom:16px">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Chamber team</span></div>
+        ${advs.filter(a=>a.type==='chamber').map(a=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)">
+          <div style="width:32px;height:32px;border-radius:50%;${avS(a.full_name)};font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ini(a.full_name)}</div>
+          <div style="flex:1"><div style="font-size:13px;font-weight:500">${a.full_name}</div><div style="font-size:11px;color:var(--text3)">${a.role==='senior'?'Senior Advocate':'Advocate'}</div></div>
+        </div>`).join('')||empty('No chamber advocates.')}
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Case assignments</span></div>
+        ${caseAdvs.slice(0,6).map(ca=>`<div style="padding:8px 14px;border-bottom:1px solid var(--border)">
+          <div style="font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ca.cases?.title||'—'}</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+            <div style="width:18px;height:18px;border-radius:50%;${avS(ca.advocates?.full_name)};font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center">${ini(ca.advocates?.full_name)}</div>
+            <span style="font-size:11px;color:var(--text3)">${ca.advocates?.full_name||'—'}</span>
+            ${ca.taken_voluntarily?'<span class="badge badge-active" style="font-size:9px">Took up</span>':'<span class="badge badge-chamber" style="font-size:9px">Assigned</span>'}
+          </div>
+        </div>`).join('')||empty('No assignments yet.')}
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Recent activity</span></div>
+        ${activity.slice(0,5).map(a=>`<div style="display:flex;gap:8px;padding:9px 14px;border-bottom:1px solid var(--border)">
+          <div style="width:24px;height:24px;border-radius:50%;${avS(a.advocates?.full_name)};font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">${ini(a.advocates?.full_name)}</div>
+          <div><div style="font-size:11px;color:var(--text)">${a.description}</div><div style="font-size:10px;color:var(--text3);margin-top:2px">${fmt(a.created_at)}</div></div>
+        </div>`).join('')||empty('No activity yet.')}
+      </div>
+    </div>
+    <div class="card" style="max-width:600px">
+      <div class="card-header"><span class="card-title">My notifications</span></div>
+      ${notifs.map(n=>`<div style="display:flex;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);${n.is_read?'':'background:var(--blue-bg)'}">
+        <div style="width:7px;height:7px;border-radius:50%;background:${n.is_read?'transparent':'var(--blue)'};flex-shrink:0;margin-top:5px"></div>
+        <div><div style="font-size:12px">${n.body}</div><div style="font-size:11px;color:var(--text3);margin-top:2px">${fmt(n.created_at)}</div></div>
+      </div>`).join('')||empty('No notifications.')}
+    </div>`;
+  } catch(e){document.getElementById('pg-body').innerHTML=`<div class="empty-state"><p>Error: ${e.message}</p></div>`;}
+}
+
+// ═══════════════════════════════════════
+// ADD / EDIT MODALS
+// ═══════════════════════════════════════
+async function addCase(){
+  const [clients,advs]=await Promise.all([sbFetch('clients?select=id,full_name&order=full_name'),sbFetch('advocates?select=id,full_name&order=full_name')]);
+  openMod(`<div class="modal-header"><div class="modal-title">Add new case</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="form-field"><label>Case title *</label><input id="f1" placeholder="Petitioner vs Respondent"/></div><div class="form-field"><label>Court *</label><select id="f2"><option>Madras HC</option><option>Supreme Court</option><option>City Civil Court</option><option>District Court</option><option>Subordinate Court</option><option>Other</option></select></div></div>
+    <div class="form-row"><div class="form-field"><label>Case number</label><input id="f3" placeholder="WP/1234/2026"/></div><div class="form-field"><label>Filing number</label><input id="f4" placeholder="FL/MHC/2026/1234"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Client</label><select id="f5"><option value="">— Select —</option>${clients.map(c=>`<option value="${c.id}">${c.full_name}</option>`).join('')}</select></div><div class="form-field"><label>Referred by</label><select id="f6"><option value="">— Direct —</option>${advs.map(a=>`<option value="${a.id}">${a.full_name}</option>`).join('')}</select></div></div>
+    <div class="form-row"><div class="form-field"><label>City / location</label><input id="fa" placeholder="Chennai, New Delhi, etc."/></div><div class="form-field"><label>Status</label><select id="f7"><option value="active">Active</option><option value="disposed">Disposed</option><option value="stayed">Stayed</option></select></div></div>
+    <div class="form-row"><div class="form-field"><label>Tab</label><select id="f8"><option value="active">Active hearings</option><option value="filed">Cases filed</option><option value="disposed">Disposed</option></select></div><div class="form-field"></div></div>
+    <div class="form-field"><label>Notes</label><textarea id="f9"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="saveCase()">Save case</button></div>`);
+}
+async function saveCase(){
+  const t=document.getElementById('f1').value.trim();
+  if(!t){toast('Please enter case title.');return;}
+  try{await sbFetch('cases',{method:'POST',body:JSON.stringify({title:t,court:document.getElementById('f2').value,case_number:document.getElementById('f3').value.trim()||null,filing_number:document.getElementById('f4').value.trim()||null,client_id:document.getElementById('f5').value||null,referred_by:document.getElementById('f6').value||null,status:document.getElementById('f7').value,tab:document.getElementById('f8').value,city:document.getElementById('fa').value.trim()||null,notes:document.getElementById('f9').value.trim()||null})});toast('Case saved!');closeMod();pgCases();}catch(e){toast('Error: '+e.message);}
+}
+
+async function addFiled(){
+  const cases=await sbFetch('cases?select=id,title&order=title');
+  openMod(`<div class="modal-header"><div class="modal-title">Add filing record</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-field"><label>Case *</label><select id="f1"><option value="">— Select case —</option>${cases.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select></div>
+    <div class="form-row"><div class="form-field"><label>Filing number</label><input id="f2" placeholder="FL/MHC/2026/1234"/></div><div class="form-field"><label>Status</label><select id="f3"><option value="awaiting">Awaiting number</option><option value="returned">Returned</option><option value="represented">Re-presented</option><option value="numbered">Numbered</option></select></div></div>
+    <div class="form-row"><div class="form-field"><label>Date of filing</label><input type="date" id="f4"/></div><div class="form-field"><label>Date of return</label><input type="date" id="f5"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Last date to re-present</label><input type="date" id="f6"/></div><div class="form-field"><label>Date re-presented</label><input type="date" id="f7"/></div></div>
+    <div class="form-field"><label>Notes</label><textarea id="f8"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="saveFiled()">Save</button></div>`);
+}
+async function saveFiled(){
+  const cid=document.getElementById('f1').value;
+  if(!cid){toast('Please select a case.');return;}
+  try{await sbFetch('cases_filed',{method:'POST',body:JSON.stringify({case_id:cid,filing_number:document.getElementById('f2').value.trim()||null,filing_status:document.getElementById('f3').value,date_of_filing:document.getElementById('f4').value||null,date_of_return:document.getElementById('f5').value||null,last_date_representation:document.getElementById('f6').value||null,date_represented:document.getElementById('f7').value||null,notes:document.getElementById('f8').value.trim()||null})});toast('Filing record saved!');closeMod();pgCases('filed');}catch(e){toast('Error: '+e.message);}
+}
+
+async function addMP(caseId,filedId){
+  openMod(`<div class="modal-header"><div class="modal-title">Add miscellaneous petition</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="form-field"><label>MP title *</label><input id="f1" placeholder="Stay of operation of order"/></div><div class="form-field"><label>MP type</label><select id="f2"><option>Stay</option><option>Condone delay</option><option>Exemption</option><option>Injunction</option><option>Vacation of stay</option><option>Bail</option><option>Direction</option><option>Misc</option></select></div></div>
+    <div class="form-row"><div class="form-field"><label>Filing number</label><input id="f3" placeholder="FL/MHC/2026/1234-1"/></div><div class="form-field"><label>MP number</label><input id="f4" placeholder="MP/1/2026"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Date of filing</label><input type="date" id="f5"/></div><div class="form-field"><label>Date of return</label><input type="date" id="f6"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Last date to re-present</label><input type="date" id="f7"/></div><div class="form-field"><label>Date re-presented</label><input type="date" id="f8"/></div></div>
+    <div class="form-field"><label>Status</label><select id="f9"><option value="awaiting">Awaiting number</option><option value="returned">Returned</option><option value="represented">Re-presented</option><option value="numbered">Numbered</option></select></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="saveMP('${caseId}','${filedId}')">Save MP</button></div>`);
+}
+async function saveMP(caseId,filedId){
+  const t=document.getElementById('f1').value.trim();
+  if(!t){toast('Please enter MP title.');return;}
+  try{await sbFetch('misc_petitions',{method:'POST',body:JSON.stringify({case_id:caseId,filed_record_id:filedId,title:t,mp_type:document.getElementById('f2').value,filing_number:document.getElementById('f3').value.trim()||null,mp_number:document.getElementById('f4').value.trim()||null,date_of_filing:document.getElementById('f5').value||null,date_of_return:document.getElementById('f6').value||null,last_date_representation:document.getElementById('f7').value||null,date_represented:document.getElementById('f8').value||null,filing_status:document.getElementById('f9').value})});toast('MP saved!');closeMod();pgCases('filed');}catch(e){toast('Error: '+e.message);}
+}
+
+async function addHearing(){
+  const cases=await sbFetch('cases?select=id,title&order=title');
+  openMod(`<div class="modal-header"><div class="modal-title">Add hearing</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-field"><label>Case *</label><select id="f1"><option value="">— Select case —</option>${cases.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select></div>
+    <div class="form-row"><div class="form-field"><label>Hearing date *</label><input type="date" id="f2"/></div><div class="form-field"><label>Time</label><input type="time" id="f3"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Court hall</label><input id="f4" placeholder="Hall No. 3"/></div><div class="form-field"><label>Bench type</label><input id="f5" placeholder="Division Bench"/></div></div>
+    <div class="form-field"><label>Purpose</label><select id="f6"><option>Arguments</option><option>Evidence</option><option>Admission</option><option>Stay order</option><option>Order</option><option>Judgment</option><option>Misc</option></select></div>
+    <div class="form-field"><label>Previous hearing notes</label><textarea id="f7" placeholder="What happened last time..."></textarea></div>
+    <div class="form-field"><label>Order / notes</label><textarea id="f8"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="saveHearing()">Save</button></div>`);
+}
+async function saveHearing(){
+  const cid=document.getElementById('f1').value,dt=document.getElementById('f2').value;
+  if(!cid||!dt){toast('Please select case and date.');return;}
+  try{await sbFetch('hearings',{method:'POST',body:JSON.stringify({case_id:cid,hearing_date:dt,hearing_time:document.getElementById('f3').value||null,court_hall:document.getElementById('f4').value.trim()||null,bench_type:document.getElementById('f5').value.trim()||null,purpose:document.getElementById('f6').value,prev_hearing_notes:document.getElementById('f7').value.trim()||null,order_notes:document.getElementById('f8').value.trim()||null})});toast('Hearing saved!');closeMod();pgHearings();}catch(e){toast('Error: '+e.message);}
+}
+
+async function addTask(){
+  const cases=await sbFetch('cases?select=id,title&order=title');
+  openMod(`<div class="modal-header"><div class="modal-title">Add task</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-field"><label>Task title *</label><input id="f1" placeholder="Draft rejoinder / File vakalatnama..."/></div>
+    <div class="form-field"><label>Linked case</label><select id="f2"><option value="">— Select case —</option>${cases.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select></div>
+    <div class="form-row"><div class="form-field"><label>Type</label><select id="f3"><option>Drafting</option><option>Filing</option><option>Contesting</option><option>Research</option><option>Review</option><option>Misc</option></select></div><div class="form-field"><label>Priority</label><select id="f4"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></div></div>
+    <div class="form-row"><div class="form-field"><label>Due date</label><input type="date" id="f5"/></div><div class="form-field"><label>Status</label><select id="f6"><option value="todo">To do</option><option value="inprogress">In progress</option><option value="done">Done</option></select></div></div>
+    <div class="form-field"><label>Notes</label><textarea id="f7"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="saveTask()">Save task</button></div>`);
+}
+async function saveTask(){
+  const t=document.getElementById('f1').value.trim();
+  if(!t){toast('Please enter task title.');return;}
+  try{await sbFetch('tasks',{method:'POST',body:JSON.stringify({title:t,case_id:document.getElementById('f2').value||null,task_type:document.getElementById('f3').value,priority:document.getElementById('f4').value,due_date:document.getElementById('f5').value||null,status:document.getElementById('f6').value,notes:document.getElementById('f7').value.trim()||null,created_by:currentAdv?.id||null})});toast('Task saved!');closeMod();pgTasks();}catch(e){toast('Error: '+e.message);}
+}
+
+async function addClient(){
+  const advs=await sbFetch('advocates?select=id,full_name&order=full_name');
+  openMod(`<div class="modal-header"><div class="modal-title">Add client</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-field"><label>Full name *</label><input id="f1" placeholder="Client full name"/></div>
+    <div class="form-row"><div class="form-field"><label>Mobile</label><input id="f2" placeholder="9884001122"/></div><div class="form-field"><label>Alt mobile</label><input id="f3"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Email</label><input id="f4"/></div><div class="form-field"><label>Referred by</label><select id="f5"><option value="">— Direct client —</option>${advs.map(a=>`<option value="${a.id}">${a.full_name}</option>`).join('')}</select></div></div>
+    <div class="form-field"><label>Address</label><textarea id="f6"></textarea></div>
+    <div class="form-field"><label>Notes</label><textarea id="f7"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="saveClient()">Save</button></div>`);
+}
+async function saveClient(){
+  const n=document.getElementById('f1').value.trim();
+  if(!n){toast('Please enter client name.');return;}
+  try{await sbFetch('clients',{method:'POST',body:JSON.stringify({full_name:n,mobile:document.getElementById('f2').value.trim()||null,alt_mobile:document.getElementById('f3').value.trim()||null,email:document.getElementById('f4').value.trim()||null,referred_by:document.getElementById('f5').value||null,address:document.getElementById('f6').value.trim()||null,notes:document.getElementById('f7').value.trim()||null})});toast('Client saved!');closeMod();pgClients();}catch(e){toast('Error: '+e.message);}
+}
+
+async function editClient(id){
+  const [c,advs]=await Promise.all([sbFetch(`clients?id=eq.${id}&limit=1`).then(d=>d[0]),sbFetch('advocates?select=id,full_name&order=full_name')]);
+  if(!c) return;
+  openMod(`<div class="modal-header"><div class="modal-title">Edit client</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-field"><label>Full name</label><input id="f1" value="${c.full_name||''}"/></div>
+    <div class="form-row"><div class="form-field"><label>Mobile</label><input id="f2" value="${c.mobile||''}"/></div><div class="form-field"><label>Alt mobile</label><input id="f3" value="${c.alt_mobile||''}"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Email</label><input id="f4" value="${c.email||''}"/></div><div class="form-field"><label>Referred by</label><select id="f5"><option value="">— Direct —</option>${advs.map(a=>`<option value="${a.id}" ${a.id===c.referred_by?'selected':''}>${a.full_name}</option>`).join('')}</select></div></div>
+    <div class="form-field"><label>Address</label><textarea id="f6">${c.address||''}</textarea></div>
+    <div class="form-field"><label>Notes</label><textarea id="f7">${c.notes||''}</textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="updClient('${id}')">Update</button></div>`);
+}
+async function updClient(id){
+  try{await sbFetch(`clients?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({full_name:document.getElementById('f1').value.trim(),mobile:document.getElementById('f2').value.trim()||null,alt_mobile:document.getElementById('f3').value.trim()||null,email:document.getElementById('f4').value.trim()||null,referred_by:document.getElementById('f5').value||null,address:document.getElementById('f6').value.trim()||null,notes:document.getElementById('f7').value.trim()||null})});toast('Client updated!');closeMod();pgClients(id);}catch(e){toast('Error: '+e.message);}
+}
+
+async function addAdvocate(){
+  openMod(`<div class="modal-header"><div class="modal-title">Add advocate</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="form-field"><label>Full name *</label><input id="f1" placeholder="Adv. Full Name"/></div><div class="form-field"><label>Bar number</label><input id="f2" placeholder="TN/2010/1234"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Mobile</label><input id="f3" placeholder="9884001122"/></div><div class="form-field"><label>Email</label><input id="f4"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Type</label><select id="f5"><option value="chamber">Chamber</option><option value="referring">Referring</option><option value="external">External</option></select></div><div class="form-field"><label>Role</label><select id="f6"><option value="senior">Senior Advocate</option><option value="junior">Junior Advocate</option></select></div></div>
+    <div class="form-row"><div class="form-field"><label>Chamber room</label><input id="f7" placeholder="Room 14, HC Annexe"/></div><div class="form-field"><label>Enrolled on</label><input type="date" id="f8"/></div></div>
+    <div class="form-field"><label>Notes</label><textarea id="f9"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="saveAdvocate()">Save</button></div>`);
+}
+async function saveAdvocate(){
+  const n=document.getElementById('f1').value.trim();
+  if(!n){toast('Please enter name.');return;}
+  try{await sbFetch('advocates',{method:'POST',body:JSON.stringify({full_name:n,bar_number:document.getElementById('f2').value.trim()||null,mobile:document.getElementById('f3').value.trim()||null,email:document.getElementById('f4').value.trim()||null,type:document.getElementById('f5').value,role:document.getElementById('f6').value,chamber_room:document.getElementById('f7').value.trim()||null,enrolled_on:document.getElementById('f8').value||null,notes:document.getElementById('f9').value.trim()||null})});toast('Advocate saved!');closeMod();pgAdvocates();}catch(e){toast('Error: '+e.message);}
+}
+
+async function editAdvocate(id){
+  const a=await sbFetch(`advocates?id=eq.${id}&limit=1`).then(d=>d[0]);
+  if(!a) return;
+  openMod(`<div class="modal-header"><div class="modal-title">Edit advocate</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="form-field"><label>Full name</label><input id="f1" value="${a.full_name||''}"/></div><div class="form-field"><label>Bar number</label><input id="f2" value="${a.bar_number||''}"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Mobile</label><input id="f3" value="${a.mobile||''}"/></div><div class="form-field"><label>Email</label><input id="f4" value="${a.email||''}"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Type</label><select id="f5"><option value="chamber" ${a.type==='chamber'?'selected':''}>Chamber</option><option value="referring" ${a.type==='referring'?'selected':''}>Referring</option><option value="external" ${a.type==='external'?'selected':''}>External</option></select></div><div class="form-field"><label>Role</label><select id="f6"><option value="senior" ${a.role==='senior'?'selected':''}>Senior</option><option value="junior" ${a.role==='junior'?'selected':''}>Junior</option></select></div></div>
+    <div class="form-row"><div class="form-field"><label>Chamber room</label><input id="f7" value="${a.chamber_room||''}"/></div><div class="form-field"><label>Enrolled on</label><input type="date" id="f8" value="${a.enrolled_on||''}"/></div></div>
+    <div class="form-field"><label>Notes</label><textarea id="f9">${a.notes||''}</textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="updAdvocate('${id}')">Update</button></div>`);
+}
+async function updAdvocate(id){
+  try{await sbFetch(`advocates?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({full_name:document.getElementById('f1').value.trim(),bar_number:document.getElementById('f2').value.trim()||null,mobile:document.getElementById('f3').value.trim()||null,email:document.getElementById('f4').value.trim()||null,type:document.getElementById('f5').value,role:document.getElementById('f6').value,chamber_room:document.getElementById('f7').value.trim()||null,enrolled_on:document.getElementById('f8').value||null,notes:document.getElementById('f9').value.trim()||null})});toast('Advocate updated!');closeMod();pgAdvocates(id);}catch(e){toast('Error: '+e.message);}
+}
+
+async function addBilling(){
+  const [clients,cases]=await Promise.all([sbFetch('clients?select=id,full_name&order=full_name'),sbFetch('cases?select=id,title&order=title')]);
+  openMod(`<div class="modal-header"><div class="modal-title">New invoice</div><button class="modal-close" onclick="closeMod()">×</button></div>
+  <div class="modal-body">
+    <div class="form-field"><label>Client *</label><select id="f1"><option value="">— Select client —</option>${clients.map(c=>`<option value="${c.id}">${c.full_name}</option>`).join('')}</select></div>
+    <div class="form-field"><label>Linked case</label><select id="f2"><option value="">— Select case —</option>${cases.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select></div>
+    <div class="form-row"><div class="form-field"><label>Invoice date</label><input type="date" id="f3" value="${new Date().toISOString().split('T')[0]}"/></div><div class="form-field"><label>Total fee (₹) *</label><input type="number" id="f4" placeholder="50000"/></div></div>
+    <div class="form-row"><div class="form-field"><label>Amount paid (₹)</label><input type="number" id="f5" placeholder="0"/></div><div class="form-field"><label>Status</label><select id="f6"><option value="Pending">Pending</option><option value="Partial">Partial</option><option value="Paid">Paid</option><option value="Advance">Advance</option></select></div></div>
+    <div class="form-field"><label>Notes</label><textarea id="f7"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button><button class="btn btn-primary" onclick="saveBilling()">Save</button></div>`);
+}
+async function saveBilling(){
+  const cid=document.getElementById('f1').value,total=document.getElementById('f4').value;
+  if(!cid||!total){toast('Please fill client and total fee.');return;}
+  try{await sbFetch('billing',{method:'POST',body:JSON.stringify({client_id:cid,case_id:document.getElementById('f2').value||null,invoice_date:document.getElementById('f3').value,total_fee:Number(total),amount_paid:Number(document.getElementById('f5').value||0),payment_status:document.getElementById('f6').value,notes:document.getElementById('f7').value.trim()||null})});toast('Invoice saved!');closeMod();pgBilling();}catch(e){toast('Error: '+e.message);}
+}
+
+  try{await sbFetch(`billing?id=eq.${id}`,{method:"PATCH",body:JSON.stringify({client_id:document.getElementById("f1").value,case_id:document.getElementById("f2").value||null,invoice_date:document.getElementById("f3").value,total_fee:Number(total),amount_paid:Number(document.getElementById("f5").value||0),payment_status:document.getElementById("f6").value,notes:document.getElementById("f7").value.trim()||null})});toast("Invoice updated!");closeMod();pgBilling();}catch(e){toast("Error: "+e.message);}
+}
+
+async function editBilling(id){
+  try{
+    const [bills,clients,cases]=await Promise.all([
+      sbFetch('billing?id=eq.'+id+'&limit=1'),
+      sbFetch('clients?select=id,full_name&order=full_name'),
+      sbFetch('cases?select=id,title&order=title')
+    ]);
+    const b=bills[0];
+    if(!b){toast('Invoice not found.');return;}
+    const cOpts=clients.map(c=>'<option value="'+c.id+'"'+(c.id===b.client_id?' selected':'')+'>'+c.full_name+'</option>').join('');
+    const csOpts=cases.map(c=>'<option value="'+c.id+'"'+(c.id===b.case_id?' selected':'')+'>'+c.title+'</option>').join('');
+    openMod(
+      '<div class="modal-header"><div class="modal-title">Edit invoice</div><button class="modal-close" onclick="closeMod()">×</button></div>'+
+      '<div class="modal-body">'+
+      '<div class="form-field"><label>Client</label><select id="eb1"><option value="">— Select —</option>'+cOpts+'</select></div>'+
+      '<div class="form-field"><label>Linked case</label><select id="eb2"><option value="">— Select —</option>'+csOpts+'</select></div>'+
+      '<div class="form-row"><div class="form-field"><label>Invoice date</label><input type="date" id="eb3" value="'+(b.invoice_date||'')+'"/></div>'+
+      '<div class="form-field"><label>Total fee (₹)</label><input type="number" id="eb4" value="'+(b.total_fee||0)+'"/></div></div>'+
+      '<div class="form-row"><div class="form-field"><label>Amount paid (₹)</label><input type="number" id="eb5" value="'+(b.amount_paid||0)+'"/></div>'+
+      '<div class="form-field"><label>Status</label><select id="eb6">'+
+      '<option value="Pending"'+(b.payment_status==='Pending'?' selected':'')+'>Pending</option>'+
+      '<option value="Partial"'+(b.payment_status==='Partial'?' selected':'')+'>Partial</option>'+
+      '<option value="Paid"'+(b.payment_status==='Paid'?' selected':'')+'>Paid</option>'+
+      '<option value="Advance"'+(b.payment_status==='Advance'?' selected':'')+'>Advance</option>'+
+      '</select></div></div>'+
+      '<div class="form-field"><label>Notes</label><textarea id="eb7">'+(b.notes||'')+'</textarea></div>'+
+      '</div>'+
+      '<div class="modal-footer"><button class="btn btn-outline" onclick="closeMod()">Cancel</button>'+
+      '<button class="btn btn-primary" onclick="updBilling(''+id+'')">Update invoice</button></div>'
+    );
+  }catch(e){toast('Error loading invoice: '+e.message);}
+}
+async function updBilling(id){
+  const total=document.getElementById('eb4').value;
+  if(!total){toast('Please enter total fee.');return;}
+  try{
+    await sbFetch('billing?id=eq.'+id,{
+      method:'PATCH',
+      body:JSON.stringify({
+        client_id:document.getElementById('eb1').value||null,
+        case_id:document.getElementById('eb2').value||null,
+        invoice_date:document.getElementById('eb3').value||null,
+        total_fee:Number(total),
+        amount_paid:Number(document.getElementById('eb5').value||0),
+        payment_status:document.getElementById('eb6').value,
+        notes:document.getElementById('eb7').value.trim()||null
+      })
+    });
+    toast('Invoice updated!');
+    closeMod();
+    pgBilling();
+  }catch(e){toast('Error updating: '+e.message);}
+}
+
+// ── INIT ──
+(async()=>{
+  document.getElementById('a-email').addEventListener('keydown',e=>{if(e.key==='Enter')handleAuth();});
+  document.getElementById('a-pass').addEventListener('keydown',e=>{if(e.key==='Enter')handleAuth();});
+  const s=await sbGetSession();
+  if(s){await loadUser(s);}
+})();
+</script>
+</body>
+</html>
